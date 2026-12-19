@@ -273,44 +273,54 @@
   // Renderers
   // ------------------------------------------------------------------------
   function renderPlayerAndModeControls() {
-    if (state.platform === 'sim') {
-      state.players = 1;
+    playersRow.hidden = false;
+    const maxPlayers = state.platform === 'ps5' ? 4 : state.platform === 'xbox' ? 2 : 1;
+    if (state.players > maxPlayers) state.players = 1;
+    if (state.platform !== 'ps5' || state.players === 1 || state.players === 4) {
       state.mode = 'coop';
-      playersRow.hidden = true;
-      return;
     }
 
-    playersRow.hidden = false;
-    const maxPlayers = state.platform === 'ps5' ? 4 : 2;
-    if (state.players > maxPlayers) state.players = maxPlayers;
-
     playerSelector.innerHTML = '';
-    for (let i = 1; i <= maxPlayers; i++) {
+    for (let i = 1; i <= 4; i++) {
+      const available = i <= maxPlayers;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `dur-pill bouncy${state.players === i ? ' active' : ''}`;
+      btn.className = `dur-pill bouncy${available && state.players === i ? ' active' : ''}`;
       btn.textContent = `${i}P`;
+      btn.disabled = !available;
       btn.setAttribute('aria-label', `${i} ${i === 1 ? 'Player' : 'Players'}`);
-      btn.addEventListener('click', () => {
-        state.players = i;
-        if (i === 1 || i === 4) state.mode = 'coop';
-        renderPlayerAndModeControls();
-        renderSlots();
-        renderSummary();
-      });
+      if (available) {
+        btn.addEventListener('click', () => {
+          state.players = i;
+          if (i === 1 || i === 4) state.mode = 'coop';
+          renderPlayerAndModeControls();
+          renderSlots();
+          renderSummary();
+        });
+      }
       playerSelector.appendChild(btn);
     }
 
-    // Setup Mode (Co-op on 1 PS5 vs Separate PS5s)
-    if (state.platform === 'ps5' && (state.players === 2 || state.players === 3)) {
-      setupModeBlock.hidden = false;
-      const buttons = modeSelector.querySelectorAll('[data-mode]');
-      buttons.forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.mode === state.mode);
-      });
-    } else {
-      setupModeBlock.hidden = true;
-      state.mode = 'coop';
+    // Setup Mode (Co-op vs Separate PS5s — strike off unavailable options)
+    setupModeBlock.hidden = false;
+    const canSeparate = state.platform === 'ps5' && (state.players === 2 || state.players === 3);
+    const coopBtn = modeSelector.querySelector('[data-mode="coop"]');
+    const sepBtn = modeSelector.querySelector('[data-mode="separate"]');
+
+    if (coopBtn) {
+      coopBtn.disabled = false;
+      coopBtn.textContent =
+        state.platform === 'ps5'
+          ? '1 PS5 (Co-op)'
+          : state.platform === 'xbox'
+            ? '1 Xbox'
+            : '1 Sim Rig';
+      coopBtn.classList.toggle('active', state.mode === 'coop');
+    }
+
+    if (sepBtn) {
+      sepBtn.disabled = !canSeparate;
+      sepBtn.classList.toggle('active', canSeparate && state.mode === 'separate');
     }
   }
 

@@ -966,6 +966,7 @@ img {
 .dur-pill:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+  text-decoration: line-through;
   transform: none !important;
 }
 
