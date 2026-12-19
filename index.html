@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS Gamers Lounge — GTA VI on PS5, Xbox &amp; Driving Simulator</title>
+  <meta name="description" content="Play GTA VI on massive 4K HDR TVs at Nexus Gamers Lounge. 3 PS5s (from ₹120/hr), Xbox Series X (from ₹120/hr), and Driving Simulator (₹100/30m, ₹150/hr). No per-game fee." />
+  <link rel="icon" type="image/webp" href="assets/nexus-logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Apply device theme immediately before paint to prevent flash
+    (() => {
+      try {
+        const saved = localStorage.getItem('nexus_theme_override');
+        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        const theme = saved || (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Liquid Orbs (Nexus Cyan/Violet + subtle GTA VI Vice Sunset) -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-vice"></div>
+  </div>
+
+  <!-- Floating Liquid Glass Navbar -->
+  <header class="nav-wrap">
+    <nav class="navbar glass-panel" aria-label="Primary navigation">
+      <a href="#top" class="brand" aria-label="Nexus Gamers Lounge Home">
+        <img src="assets/nexus-logo.webp" alt="Nexus Gamers Lounge" class="brand-logo" width="140" height="44" decoding="async" />
+      </a>
+
+      <div class="nav-links">
+        <a href="#stations" class="nav-link">Rates &amp; Rigs</a>
+        <a href="#lounge" class="nav-link">The Lounge</a>
+        <a href="#book" class="nav-link">Book</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggleBtn" class="glass-btn glass-btn-icon bouncy" aria-label="Toggle light and dark theme" title="Switch theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button type="button" id="openBookingsBtn" class="glass-btn glass-btn-ghost bouncy" aria-label="View my appointments">
+          <span>Bookings</span>
+          <span id="bookingCountBadge" class="badge">0</span>
+        </button>
+        <a href="#book" class="glass-btn glass-btn-primary bouncy">Book Slot</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-content reveal">
+        <h1 class="hero-title">
+          Vice City nights.<br />
+          <span class="gradient-text">Zero clutter.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Play <strong>GTA VI</strong> and top titles on massive <strong>4K HDR TVs</strong>. Three PS5s, Xbox, and a dedicated Driving Simulator — with plush couches, snacks, and zero per-game fees.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#book" class="glass-btn glass-btn-primary glass-btn-lg bouncy">
+            <span>Reserve Your Session</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="https://share.google/PAST5IaLdSS8hC21Z" target="_blank" rel="noopener noreferrer" class="glass-btn glass-btn-ghost glass-btn-lg bouncy">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Find Store</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics glass-panel-inner">
+          <div class="metric-item">
+            <span class="metric-value">3 × PS5</span>
+            <span class="metric-label">From ₹120/hr</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-value">Xbox</span>
+            <span class="metric-label">From ₹120/hr</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-value">Sim Wheel</span>
+            <span class="metric-label">₹100 / 30m · ₹150 / hr</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-value">4K HDR</span>
+            <span class="metric-label">Massive TVs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stations & Official Rates Section -->
+    <section id="stations" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Gaming Rates</span>
+        <h2 class="section-title">Pick your rig.</h2>
+        <p class="section-desc">Play co-op on one screen or book separate PS5s for your squad. No per-game fees.</p>
+      </div>
+
+      <div class="stations-grid-3">
+        <!-- PS5 Card -->
+        <article class="station-card glass-panel reveal">
+          <div class="station-media">
+            <img
+              src="assets/ps5-station.webp"
+              alt="PlayStation 5 connected to a massive 4K HDR TV with plush couch at Nexus Gamers Lounge"
+              loading="lazy"
+              decoding="async"
+              width="600"
+              height="400"
+            />
+            <span class="station-tag glass-pill">3 PS5s • GTA VI Ready</span>
+          </div>
+          <div class="station-body">
+            <div class="station-header">
+              <div>
+                <h3>PlayStation 5</h3>
+                <p class="station-sub">PS5 Slim • Massive 4K HDR TV • Plush Couch</p>
+              </div>
+              <div class="price-tag">
+                <span class="price-amount">₹120</span>
+                <span class="price-unit">/hr+</span>
+              </div>
+            </div>
+
+            <div class="rate-table">
+              <div class="rate-row"><span>1 Player</span><strong>₹120 / hr</strong></div>
+              <div class="rate-row"><span>2 Players (1 PS5 Co-op)</span><strong>₹170 / hr</strong></div>
+              <div class="rate-row"><span>3 Players (1 PS5 Co-op)</span><strong>₹220 / hr</strong></div>
+              <div class="rate-row"><span>4 Players (1 PS5 Co-op)</span><strong>₹270 / hr</strong></div>
+              <div class="rate-row rate-row-note"><span>Separate PS5s (each)</span><strong>₹120 / hr</strong></div>
+            </div>
+
+            <button type="button" class="glass-btn glass-btn-secondary bouncy select-station-jump" data-preset="ps5">
+              Book PS5
+            </button>
+          </div>
+        </article>
+
+        <!-- Xbox Card -->
+        <article class="station-card glass-panel reveal">
+          <div class="station-media">
+            <img
+              src="assets/xbox-station.webp"
+              alt="Xbox Series X connected to a massive 4K HDR TV with plush couch at Nexus Gamers Lounge"
+              loading="lazy"
+              decoding="async"
+              width="600"
+              height="400"
+            />
+            <span class="station-tag glass-pill">1 Console • 4K HDR</span>
+          </div>
+          <div class="station-body">
+            <div class="station-header">
+              <div>
+                <h3>Xbox Console</h3>
+                <p class="station-sub">Massive 4K HDR TV • Co-op Ready</p>
+              </div>
+              <div class="price-tag price-tag-emerald">
+                <span class="price-amount">₹120</span>
+                <span class="price-unit">/hr+</span>
+              </div>
+            </div>
+
+            <div class="rate-table">
+              <div class="rate-row"><span>1 Player</span><strong>₹120 / hr</strong></div>
+              <div class="rate-row"><span>2 Players (Co-op)</span><strong>₹170 / hr</strong></div>
+              <div class="rate-row rate-row-note"><span>All installed games</span><strong>Included</strong></div>
+            </div>
+
+            <button type="button" class="glass-btn glass-btn-secondary bouncy select-station-jump" data-preset="xbox">
+              Book Xbox
+            </button>
+          </div>
+        </article>
+
+        <!-- Driving Simulator Card -->
+        <article class="station-card glass-panel reveal">
+          <div class="station-media">
+            <img
+              src="assets/sim-rig.webp"
+              alt="Dedicated Driving Simulator with force-feedback wheel, pedals, and racing seat"
+              loading="lazy"
+              decoding="async"
+              width="600"
+              height="400"
+            />
+            <span class="station-tag glass-pill glass-pill-violet">Dedicated Rig</span>
+          </div>
+          <div class="station-body">
+            <div class="station-header">
+              <div>
+                <h3>Driving Simulator</h3>
+                <p class="station-sub">White Xbox Series X • Force-Feedback Wheel</p>
+              </div>
+              <div class="price-tag price-tag-violet">
+                <span class="price-amount">₹100</span>
+                <span class="price-unit">/30m</span>
+              </div>
+            </div>
+
+            <div class="rate-table">
+              <div class="rate-row"><span>1 Player Only • 30 Min</span><strong>₹100</strong></div>
+              <div class="rate-row"><span>1 Player Only • 1 Hour</span><strong>₹150</strong></div>
+              <div class="rate-row rate-row-note"><span>All racing titles</span><strong>Included</strong></div>
+            </div>
+
+            <button type="button" class="glass-btn glass-btn-secondary bouncy select-station-jump" data-preset="sim">
+              Book Simulator
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- GTA VI Spotlight Strip -->
+      <div class="gta-banner glass-panel reveal">
+        <div class="gta-banner-copy">
+          <span class="glass-pill vice-pill">Now Playing on PS5</span>
+          <h3>Experience GTA VI in 4K HDR</h3>
+          <p>Drop into Leonida on our massive 4K HDR TVs with zero per-game fee. Book a solo couch session (₹120/hr) or bring friends.</p>
+        </div>
+        <button type="button" class="glass-btn glass-btn-vice bouncy select-station-jump" data-preset="ps5">
+          Play GTA VI →
+        </button>
+      </div>
+    </section>
+
+    <!-- Lounge Vibe & Amenities -->
+    <section id="lounge" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Lounge</span>
+        <h2 class="section-title">Built for comfort.</h2>
+        <p class="section-desc">Everything you want in a neighborhood lounge, nothing you don't.</p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card glass-panel reveal bouncy-card">
+          <div class="bento-icon cyan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+          </div>
+          <h3>Massive 4K HDR TVs</h3>
+          <p>Crisp contrast, vivid HDR colors, and huge screens on every console bay.</p>
+        </div>
+
+        <div class="bento-card glass-panel reveal bouncy-card">
+          <div class="bento-icon violet">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/></svg>
+          </div>
+          <h3>Comfortable Couches</h3>
+          <p>Plush seating built for long GTA VI, FIFA, or co-op marathons.</p>
+        </div>
+
+        <div class="bento-card glass-panel reveal bouncy-card">
+          <div class="bento-icon cyan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+          </div>
+          <h3>Clean &amp; Zero Disturbance</h3>
+          <p>Spotless setups, sanitized controllers, and chill staff who keep the vibe calm.</p>
+        </div>
+
+        <div class="bento-card glass-panel reveal bouncy-card">
+          <div class="bento-icon vice">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3>No Per-Game Fee</h3>
+          <p>Switch between GTA VI, FIFA, Tekken, or Forza anytime with zero extra charges.</p>
+        </div>
+
+        <div class="bento-card bento-wide glass-panel reveal">
+          <div class="snack-header">
+            <div>
+              <span class="eyebrow">Counter Menu</span>
+              <h3>Snacks &amp; Drinks Available</h3>
+              <p>Grab cold beverages and quick bites right at the lounge while you play.</p>
+            </div>
+            <div class="snack-chips">
+              <span class="glass-pill">Cold Coffee • ₹60</span>
+              <span class="glass-pill">Energy Drink • ₹90</span>
+              <span class="glass-pill">Classic Fries • ₹80</span>
+              <span class="glass-pill">Loaded Nachos • ₹110</span>
+              <span class="glass-pill">Iced Cola • ₹40</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appointment Booking Section -->
+    <section id="book" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Appointments</span>
+        <h2 class="section-title">Book your session.</h2>
+        <p class="section-desc">Choose your console, player count, and co-op or separate screens. Pay at the lounge.</p>
+      </div>
+
+      <form id="bookingForm" class="booking-shell glass-panel reveal" novalidate>
+        <div class="booking-grid">
+          <!-- Left Column -->
+          <div class="booking-steps">
+            <!-- Step 1: Station Type -->
+            <div class="form-block">
+              <label class="block-label">1. Select Platform</label>
+              <div class="station-selector-3" id="platformSelector" role="radiogroup" aria-label="Choose gaming platform">
+                <button type="button" class="choice-pill active bouncy" data-platform="ps5">
+                  <span class="choice-title">PlayStation 5</span>
+                  <span class="choice-sub">3 Bays • GTA VI</span>
+                </button>
+                <button type="button" class="choice-pill choice-pill-emerald bouncy" data-platform="xbox">
+                  <span class="choice-title">Xbox</span>
+                  <span class="choice-sub">4K HDR TV</span>
+                </button>
+                <button type="button" class="choice-pill choice-pill-violet bouncy" data-platform="sim">
+                  <span class="choice-title">Driving Sim</span>
+                  <span class="choice-sub">1P Only • Wheel &amp; Pedals</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Players & Setup Mode (Dynamic for PS5 / Xbox / Sim) -->
+            <div class="form-row-2" id="playersRow">
+              <div class="form-block">
+                <label class="block-label">2. How Many Players?</label>
+                <div class="player-selector" id="playerSelector">
+                  <!-- Populated dynamically by app.js -->
+                </div>
+              </div>
+
+              <div class="form-block" id="setupModeBlock">
+                <label class="block-label">Setup Mode</label>
+                <div class="mode-selector" id="modeSelector">
+                  <button type="button" class="dur-pill active bouncy" data-mode="coop">1 PS5 (Co-op)</button>
+                  <button type="button" class="dur-pill bouncy" data-mode="separate">Separate PS5s</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Date & Duration -->
+            <div class="form-row-2">
+              <div class="form-block">
+                <label class="block-label" for="bookingDate">3. Date</label>
+                <input type="date" id="bookingDate" class="glass-input" required />
+              </div>
+              <div class="form-block">
+                <label class="block-label">4. Duration</label>
+                <div class="duration-selector" id="durationSelector">
+                  <!-- Populated dynamically by app.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Time Slot -->
+            <div class="form-block">
+              <div class="block-label-row">
+                <label class="block-label">5. Start Time <span id="bayAvailabilityNote" class="optional-tag"></span></label>
+                <span class="slot-legend"><span class="dot-free"></span>Available <span class="dot-busy"></span>Booked</span>
+              </div>
+              <div class="slots-grid" id="slotsGrid" role="radiogroup" aria-label="Available start times">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+
+            <!-- Step 5: Optional Snacks -->
+            <div class="form-block">
+              <label class="block-label">6. Optional Snack Pre-order <span class="optional-tag">(Pay at counter)</span></label>
+              <div class="snacks-selector" id="snacksSelector">
+                <button type="button" class="snack-chip bouncy" data-snack="Cold Coffee" data-price="60">Cold Coffee · ₹60</button>
+                <button type="button" class="snack-chip bouncy" data-snack="Energy Drink" data-price="90">Energy Drink · ₹90</button>
+                <button type="button" class="snack-chip bouncy" data-snack="Classic Fries" data-price="80">Classic Fries · ₹80</button>
+                <button type="button" class="snack-chip bouncy" data-snack="Loaded Nachos" data-price="110">Loaded Nachos · ₹110</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Summary & Guest Details -->
+          <aside class="booking-summary glass-panel-inner">
+            <div class="summary-top">
+              <div class="summary-top-row">
+                <span class="eyebrow">Session Summary</span>
+                <span id="loungeStatusPill" class="status-pill">Open • Until 11 PM</span>
+              </div>
+              <h3 id="summaryStation">PS5 • 1 Player</h3>
+              <p id="summaryDateTime" class="summary-meta">Select a time slot</p>
+            </div>
+
+            <div class="summary-lines">
+              <div class="summary-line">
+                <span id="summaryRateLabel">1 Player (₹120/hr × 1 hr)</span>
+                <span id="summaryStationCost">₹120</span>
+              </div>
+              <div class="summary-line" id="summarySplitRow" hidden>
+                <span>Split per person (<span id="summarySplitCount">2</span>P)</span>
+                <span id="summarySplitCost" class="split-text">₹85 each</span>
+              </div>
+              <div class="summary-line" id="summarySnacksRow" hidden>
+                <span>Snacks (<span id="summarySnackCount">0</span>)</span>
+                <span id="summarySnacksCost">₹0</span>
+              </div>
+              <div class="summary-line">
+                <span>Per-game fee (incl. GTA VI)</span>
+                <span class="free-text">₹0</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-total">
+                <span>Estimated Total</span>
+                <span id="summaryTotal">₹120</span>
+              </div>
+            </div>
+
+            <div class="guest-fields">
+              <div class="form-block">
+                <label class="block-label" for="guestName">Your Name</label>
+                <input type="text" id="guestName" class="glass-input" placeholder="e.g. Aarav" required maxlength="40" />
+              </div>
+              <div class="form-block">
+                <label class="block-label" for="guestPhone">Phone Number</label>
+                <input type="tel" id="guestPhone" class="glass-input" placeholder="e.g. 98765 43210" required maxlength="15" />
+              </div>
+            </div>
+
+            <p id="formFeedback" class="form-feedback" role="alert" aria-live="polite"></p>
+
+            <button type="submit" class="glass-btn glass-btn-primary glass-btn-full bouncy">
+              Confirm Appointment
+            </button>
+            <p class="summary-note">Sample booking system • Instant local confirmation</p>
+          </aside>
+        </div>
+      </form>
+    </section>
+
+    <!-- Minimalist FAQ Section -->
+    <section id="faq" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="section-title">Quick answers.</h2>
+        <p class="section-desc">Everything you need to know before dropping in.</p>
+      </div>
+
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item glass-panel">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Is there any per-game fee, or extra charge for GTA VI?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" hidden>
+            <p>Zero per-game fees. All installed titles—including <strong>GTA VI</strong> on our PS5s—are included in your hourly rate.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>What’s the difference between Co-op on 1 PS5 vs. Separate PS5s?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" hidden>
+            <p>Sharing <strong>one PS5</strong> for couch co-op is ₹170/hr for 2 players, ₹220/hr for 3 players, and ₹270/hr for 4 players. If your squad wants <strong>separate PS5s and 4K HDR TVs</strong>, it’s ₹120/hr per PS5 (up to 3 PS5s available).</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Can I book the Driving Simulator for 30 minutes?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" hidden>
+            <p>Yes! The Driving Simulator can be booked for <strong>30 minutes at ₹100</strong> or <strong>1 hour at ₹150</strong>.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Do I have to pay online to book a slot?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" hidden>
+            <p>No online prepayment needed. Lock in your appointment here and pay at the counter when you arrive.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Are snacks, couches, and clean setups available?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" hidden>
+            <p>Yes — every bay features massive 4K HDR TVs, comfortable couches, spotless sanitized controllers, chill staff, zero disturbance, and snacks &amp; cold drinks available at the counter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="footer container">
+    <div class="footer-inner glass-panel">
+      <address class="footer-address">
+        <span>1st Floor, 13/3 &amp; 13/4, 4th Phase</span>
+        <span>Self Financed Society 407 Colony, Yelahanka New Town</span>
+        <span>Bengaluru, Karnataka 560064</span>
+        <span class="footer-pluscode">4H3C+P5 Bengaluru, Karnataka</span>
+      </address>
+
+      <div class="footer-logo-center">
+        <img src="assets/nexus-logo.webp" alt="Nexus Gamers Lounge" width="120" height="39" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="footer-links">
+        <a href="#stations">Rates</a>
+        <a href="#lounge">Lounge</a>
+        <a href="#book">Book</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://share.google/PAST5IaLdSS8hC21Z" target="_blank" rel="noopener noreferrer">Google Maps</a>
+        <a href="https://void-prolite.online/" target="_blank" rel="noopener noreferrer" class="footer-credit">void-prolite.online</a>
+      </div>
+    </div>
+    <div class="footer-agency">
+      <span>Demo preview crafted by</span>
+      <a href="https://void-prolite.online/" target="_blank" rel="noopener noreferrer">Void Prolite (void-prolite.online)</a>
+      <span>— Contact us to customize everything</span>
+    </div>
+  </footer>
+
+  <!-- First-Visit Demo Notice Modal -->
+  <div id="demoModal" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-card glass-panel bounce-in" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+      <div class="ticket-badge demo-badge">Demo Preview</div>
+      <h3 id="demoTitle">Welcome to the Demo Site</h3>
+      <p class="ticket-sub">
+        This is a <strong>sample preview</strong> for Nexus Gamers Lounge. The actual website will look even better and different, and <strong>everything can be modified</strong> — layout, colors, photos, pricing, and features.
+      </p>
+
+      <div class="demo-contact-box">
+        <span>Want to customize or launch your site?</span>
+        <a href="https://void-prolite.online/" target="_blank" rel="noopener noreferrer" class="demo-link">
+          Visit void-prolite.online →
+        </a>
+      </div>
+
+      <div class="modal-actions modal-actions-row">
+        <a href="https://void-prolite.online/" target="_blank" rel="noopener noreferrer" class="glass-btn glass-btn-ghost bouncy">Contact Us</a>
+        <button type="button" id="closeDemoBtn" class="glass-btn glass-btn-primary bouncy">Explore Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticket Confirmation Modal -->
+  <div id="ticketModal" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-card glass-panel bounce-in" role="dialog" aria-modal="true" aria-labelledby="ticketTitle">
+      <div class="ticket-badge">Confirmed</div>
+      <h3 id="ticketTitle">Your Session is Locked</h3>
+      <p class="ticket-sub">Show this pass at the counter when you arrive.</p>
+
+      <div class="ticket-details" id="ticketDetails">
+        <!-- Populated by app.js -->
+      </div>
+
+      <p class="ticket-agency-note">
+        Demo booking pass • Built by <a href="https://void-prolite.online/" target="_blank" rel="noopener noreferrer">void-prolite.online</a>
+      </p>
+
+      <div class="modal-actions modal-actions-row">
+        <button type="button" id="copyTicketBtn" class="glass-btn glass-btn-ghost bouncy">Copy Pass</button>
+        <button type="button" id="closeTicketBtn" class="glass-btn glass-btn-primary bouncy">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Bookings Drawer/Modal -->
+  <div id="bookingsModal" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-card modal-card-wide glass-panel bounce-in" role="dialog" aria-modal="true" aria-labelledby="bookingsTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="bookingsTitle">Your Appointments</h3>
+          <p class="ticket-sub">Manage your upcoming sessions at Nexus.</p>
+        </div>
+        <button type="button" id="closeBookingsBtn" class="glass-btn glass-btn-ghost bouncy" aria-label="Close bookings">✕</button>
+      </div>
+
+      <div id="bookingsList" class="bookings-list">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Corner Google Maps Rating Pill -->
+  <a href="https://share.google/PAST5IaLdSS8hC21Z" target="_blank" rel="noopener noreferrer" class="rating-corner-pill glass-pill bouncy" aria-label="Rated 5 out of 5 on Google Maps">
+    <span class="rating-star" aria-hidden="true">★</span>
+    <span><strong>5.0/5</strong> on Google Maps</span>
+  </a>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
